@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b4hucax3y3nc"]
+
+[ext_resource type="Script" uid="uid://hymc04o2oc3k" path="res://scripts/xp_orb.gd" id="1_y4j3s"]
+[ext_resource type="Texture2D" uid="uid://b34o62qjb0bx2" path="res://assets/art/sprites/XPOrb.png" id="2_h8qi6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ggakb"]
+radius = 6.0
+
+[node name="XPOrb" type="Area2D" unique_id=822476348 groups=["pickup"]]
+script = ExtResource("1_y4j3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=830428517]
+texture = ExtResource("2_h8qi6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=743675740]
+shape = SubResource("CircleShape2D_ggakb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

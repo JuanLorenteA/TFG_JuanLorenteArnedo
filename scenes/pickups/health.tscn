@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cll6xr4lxqpbm"]
+
+[ext_resource type="Texture2D" uid="uid://migl4yqhtl37" path="res://assets/art/sprites/health.png" id="1_tm5g6"]
+[ext_resource type="Script" uid="uid://b78ehsbke3t31" path="res://scripts/health.gd" id="1_vl2ll"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tm5g6"]
+radius = 6.0
+
+[node name="Health" type="Area2D" unique_id=1139235507 groups=["pickup"]]
+script = ExtResource("1_vl2ll")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=397678647]
+texture_filter = 1
+texture = ExtResource("1_tm5g6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=189107116]
+shape = SubResource("CircleShape2D_tm5g6")

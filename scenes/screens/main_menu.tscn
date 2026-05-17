@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://mxoplstaqm5y"]
+
+[ext_resource type="Script" uid="uid://b5rmnwdmlrw26" path="res://scripts/main_menu.gd" id="1_tgk1t"]
+[ext_resource type="PackedScene" uid="uid://du31i61ngpas7" path="res://scenes/screens/main.tscn" id="2_idsrk"]
+
+[node name="MainMenu" type="Control" unique_id=1090869861]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tgk1t")
+game_scene = ExtResource("2_idsrk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=353206716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24477637, 0.2447764, 0.24477637, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=42064272]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.75
+offset_top = -153.5
+offset_right = 304.75
+offset_bottom = 153.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 38
+
+[node name="Jugar" type="Button" parent="VBoxContainer" unique_id=1690038939]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "JUGAR"
+
+[node name="Mejoras" type="Button" parent="VBoxContainer" unique_id=78650386]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "MEJORAS"
+
+[node name="Salir" type="Button" parent="VBoxContainer" unique_id=371615873]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SALIR"
+
+[connection signal="pressed" from="VBoxContainer/Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Mejoras" to="." method="_on_mejoras_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://1px6g3f258xj"]
+
+[ext_resource type="Script" uid="uid://ci5ftn3e2ulhj" path="res://scripts/fire_ball.gd" id="1_myico"]
+[ext_resource type="Texture2D" uid="uid://cvdiq0323yiu2" path="res://assets/art/sprites/Bullet.png" id="2_ict6r"]
+[ext_resource type="PackedScene" uid="uid://s7xvrmq7yr0f" path="res://scenes/weapons/exploxion_fx.tscn" id="2_kwk1g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kwk1g"]
+radius = 7.071068
+
+[node name="FireBall" type="Area2D" unique_id=2057535020]
+script = ExtResource("1_myico")
+explosion_fx_scene = ExtResource("2_kwk1g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973247981]
+modulate = Color(1, 0.39215687, 0, 1)
+self_modulate = Color(1, 0.39215687, 0, 1)
+texture = ExtResource("2_ict6r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027720550]
+shape = SubResource("CircleShape2D_kwk1g")

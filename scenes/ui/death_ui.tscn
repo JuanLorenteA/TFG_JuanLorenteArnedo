@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://crec7r8yoxj78"]
+
+[ext_resource type="Script" uid="uid://3dpee7wvwcfr" path="res://scripts/death_ui.gd" id="1_m5w5f"]
+
+[node name="DeathUI" type="CanvasLayer" unique_id=1720313976]
+
+[node name="DeathUI" type="Control" parent="." unique_id=2019053128 groups=["ui2"]]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_m5w5f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathUI" unique_id=800741962]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.5
+offset_top = -128.5
+offset_right = 174.5
+offset_bottom = 128.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="DeathUI/VBoxContainer" unique_id=1212762958]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "HAS MUERTO"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="DeathUI/VBoxContainer" unique_id=1005438093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Puntos conseguidos: 0"
+
+[node name="ReRun" type="Button" parent="DeathUI/VBoxContainer" unique_id=1379078574]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "VOLVER A JUGAR"
+
+[node name="Menu" type="Button" parent="DeathUI/VBoxContainer" unique_id=1124054984]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "IR AL MENU
+"
+
+[connection signal="pressed" from="DeathUI/VBoxContainer/ReRun" to="DeathUI" method="_on_re_run_pressed"]
+[connection signal="pressed" from="DeathUI/VBoxContainer/Menu" to="DeathUI" method="_on_menu_pressed"]

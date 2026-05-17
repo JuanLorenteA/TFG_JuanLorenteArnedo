@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://du31i61ngpas7"]
+
+[ext_resource type="PackedScene" uid="uid://cnqddjhyelegp" path="res://scenes/players/player.tscn" id="1_2vj2h"]
+[ext_resource type="PackedScene" uid="uid://dxc0iyaen8clh" path="res://scenes/enemies/enemy_spawner.tscn" id="2_y0acb"]
+[ext_resource type="PackedScene" uid="uid://b2cv0wnss1d44" path="res://scenes/ui/HUD.tscn" id="4_jt21j"]
+[ext_resource type="PackedScene" uid="uid://d4ehtpqfirhhg" path="res://scenes/ui/level_up_ui.tscn" id="4_toqri"]
+[ext_resource type="PackedScene" uid="uid://crec7r8yoxj78" path="res://scenes/ui/death_ui.tscn" id="5_toqri"]
+
+[node name="Main" type="Node2D" unique_id=1469412168]
+
+[node name="Player" parent="." unique_id=137588422 instance=ExtResource("1_2vj2h")]
+
+[node name="EnemySpawner" parent="." unique_id=976070728 instance=ExtResource("2_y0acb")]
+
+[node name="HUD" parent="." unique_id=808589970 instance=ExtResource("4_jt21j")]
+
+[node name="LevelUpUI" parent="." unique_id=914945762 instance=ExtResource("4_toqri")]
+
+[node name="DeathUI" parent="." unique_id=1720313976 groups=["ui"] instance=ExtResource("5_toqri")]

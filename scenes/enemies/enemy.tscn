@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dooufjdo2pydo"]
+
+[ext_resource type="Script" uid="uid://dymi3d6nliq3u" path="res://scripts/enemy.gd" id="1_6xk8f"]
+[ext_resource type="Texture2D" uid="uid://cjp8k4a5xigeq" path="res://assets/art/sprites/Enemy.png" id="2_8e3ao"]
+[ext_resource type="PackedScene" uid="uid://b4hucax3y3nc" path="res://scenes/pickups/xp_orb.tscn" id="2_38ino"]
+[ext_resource type="PackedScene" uid="uid://cll6xr4lxqpbm" path="res://scenes/pickups/health.tscn" id="3_fcftc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8e3ao"]
+radius = 24.020824
+
+[node name="Enemy" type="CharacterBody2D" unique_id=630331714 groups=["enemy"]]
+script = ExtResource("1_6xk8f")
+xp_scene = ExtResource("2_38ino")
+health_scene = ExtResource("3_fcftc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1525699559]
+texture = ExtResource("2_8e3ao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=402668362]
+shape = SubResource("CircleShape2D_8e3ao")

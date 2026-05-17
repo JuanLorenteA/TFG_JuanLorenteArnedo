@@ -1,0 +1,17 @@
+extends Control
+
+var player = null
+
+func _ready():
+	player = get_tree().get_first_node_in_group("player")
+
+func _process(_delta):
+	if player == null:
+		return
+
+	$XPBar.max_value = player.xp_to_next
+	$XPBar.value = player.xp
+
+	$HealthLabel.text = "HP: " + str(player.health)
+	$LevelLabel.text = "Nivel: " + str(player.level)
+	$Time.text = "%02d:%02d" % [player.timer / 60, player.timer % 60]

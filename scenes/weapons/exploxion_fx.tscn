@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://s7xvrmq7yr0f"]
+
+[ext_resource type="Script" uid="uid://hwjwx2ruyosj" path="res://scripts/explosion_fx.gd" id="1_3lp17"]
+
+[node name="ExplosionFx" type="Node2D" unique_id=137067986]
+script = ExtResource("1_3lp17")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1323079237]

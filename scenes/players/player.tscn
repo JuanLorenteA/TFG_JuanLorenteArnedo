@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cnqddjhyelegp"]
+
+[ext_resource type="Script" uid="uid://7sr3tsajqdni" path="res://scripts/player.gd" id="1_ldeu4"]
+[ext_resource type="PackedScene" uid="uid://d347ds78bylbm" path="res://scenes/weapons/bullet.tscn" id="2_edvpf"]
+[ext_resource type="Texture2D" uid="uid://db3mky2d4ymcu" path="res://assets/art/sprites/player.png" id="2_kc87p"]
+[ext_resource type="PackedScene" uid="uid://1px6g3f258xj" path="res://scenes/weapons/fire_ball.tscn" id="3_olb2f"]
+[ext_resource type="Script" uid="uid://b3r1hci1ov0lm" path="res://scripts/fondo.gd" id="4_edvpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_olb2f"]
+size = Vector2(44, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sguum"]
+size = Vector2(48, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kc87p"]
+
+[node name="Player" type="CharacterBody2D" unique_id=137588422 groups=["player"]]
+script = ExtResource("1_ldeu4")
+bullet_scene = ExtResource("2_edvpf")
+fireball_scene = ExtResource("3_olb2f")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=402233004]
+zoom = Vector2(0.7, 0.7)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=50330764]
+texture = ExtResource("2_kc87p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1742845337]
+shape = SubResource("RectangleShape2D_olb2f")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1649500805]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox" unique_id=1343123266]
+shape = SubResource("RectangleShape2D_sguum")
+
+[node name="PickupRange" type="Area2D" parent="." unique_id=1086015073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange" unique_id=2118988295]
+shape = SubResource("CircleShape2D_kc87p")
+
+[node name="Timer" type="Timer" parent="." unique_id=112562671]
+autostart = true
+
+[node name="Fondo" type="Node2D" parent="." unique_id=981569880]
+script = ExtResource("4_edvpf")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="area_shape_entered" from="PickupRange" to="." method="_on_pickup_range_area_shape_entered"]
+[connection signal="body_entered" from="PickupRange" to="." method="_on_pickup_range_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
