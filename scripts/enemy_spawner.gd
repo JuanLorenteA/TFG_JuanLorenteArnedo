@@ -11,9 +11,9 @@ var difficulty_timer := 0.0
 var player = null
 var enemy_health := 50
 var enemy_speed := 150
-var max_enemy_speed := 500
+var max_enemy_speed := 550
 
-var max_group_size := 10
+var max_group_size := 15
 var group_size := 3.0
 
 func _process(delta):
@@ -58,7 +58,7 @@ func spawn_enemy(is_group: bool):
 
 	enemy.global_position = player.global_position + offset
 
-	if randf() <= 0.01:
+	if randf() <= 0.05:
 		enemy.health = enemy_health * 10
 		enemy.speed = enemy_speed * 0.5
 		enemy.xp_value = int(enemy_health * 10 / 50.0)

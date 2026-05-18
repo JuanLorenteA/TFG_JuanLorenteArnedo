@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://db3mky2d4ymcu" path="res://assets/art/sprites/player.png" id="2_kc87p"]
 [ext_resource type="PackedScene" uid="uid://1px6g3f258xj" path="res://scenes/weapons/fire_ball.tscn" id="3_olb2f"]
 [ext_resource type="Script" uid="uid://b3r1hci1ov0lm" path="res://scripts/fondo.gd" id="4_edvpf"]
+[ext_resource type="PackedScene" uid="uid://i6c81m41pj5s" path="res://scenes/weapons/orbiting_star.tscn" id="4_sguum"]
+[ext_resource type="PackedScene" uid="uid://dbqddacfd5j0m" path="res://scenes/weapons/slow_area.tscn" id="5_jwv1m"]
+[ext_resource type="PackedScene" uid="uid://brdjcvjcc6mo6" path="res://scenes/weapons/stone_gaze.tscn" id="6_phaeh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olb2f"]
 size = Vector2(44, 44)
@@ -18,6 +21,9 @@ size = Vector2(48, 48)
 script = ExtResource("1_ldeu4")
 bullet_scene = ExtResource("2_edvpf")
 fireball_scene = ExtResource("3_olb2f")
+orbiting_star_scene = ExtResource("4_sguum")
+slow_area_scene = ExtResource("5_jwv1m")
+stone_gaze_scene = ExtResource("6_phaeh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=402233004]
 zoom = Vector2(0.7, 0.7)

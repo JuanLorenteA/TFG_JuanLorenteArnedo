@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://i6c81m41pj5s"]
+
+[ext_resource type="Texture2D" uid="uid://dmjbw3tunnvux" path="res://assets/art/sprites/orbiting_star.png" id="1_fnmx8"]
+[ext_resource type="Script" uid="uid://p7c2c7x3ejbc" path="res://scripts/orbiting_star.gd" id="1_xifsx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xifsx"]
+radius = 9.0
+
+[node name="OrbitingStar" type="Area2D" unique_id=1306194659]
+script = ExtResource("1_xifsx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467662939]
+shape = SubResource("CircleShape2D_xifsx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=57502005]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_fnmx8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

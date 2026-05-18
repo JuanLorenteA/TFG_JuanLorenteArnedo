@@ -3,13 +3,19 @@ extends Control
 var player = null
 
 var diccionario = {
-	"speed": "Velocidad",
-	"damage": "Daño",
-	"fire_rate": "Vel. Ataque",
-	"max_health": "Vida maxima",
-	"attack_range": "Rango Atq.",
-	"pickup_range": "Rango Rec.",
-	"fireball": "Bola de fuego\n(daño en area cada 3 segundos)"
+	"speed": "+Velocidad",
+	"damage": "+Daño",
+	"fire_rate": "+Vel. Ataque",
+	"max_health": "+Vida maxima",
+	"attack_range": "+Rango Atq.",
+	"pickup_range": "+Rango Rec.",
+	"fireball": "BOLA DE FUEGO\n(daño en area \ncada 3 segundos)",
+	"360_shot": "DISPARO 360\nDisparo en 8\ndirecciones\n-Vel. Ataque",
+	"shotgun": "ESCOPETA\nDispara 6 proyectiles\nen cono\n-Vel. Ataque\n-Daño",
+	"orbiting_star": "ESTRELLA ORBITANTE\nDaño por contacto",
+	"star": "ESTRELLA ORBITANTE\n+1 Estrella",
+	"slow_area": "CAMPO DE HIELO\nRalentiza enemigos\ncercanos",
+	"stone_gaze": "OJO DE MEDUSA\nConvierte en piedra\na los enemigos"
 }
 
 func _ready():

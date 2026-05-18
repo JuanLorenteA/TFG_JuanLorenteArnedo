@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 @export var bullet_scene: PackedScene
 @export var fireball_scene: PackedScene
+@export var orbiting_star_scene: PackedScene
+@export var slow_area_scene: PackedScene
+@export var stone_gaze_scene: PackedScene
 
 var speed := 250.0
 var health := 100.0
@@ -18,20 +21,25 @@ var xp := 0
 var level := 1
 var xp_to_next := 5
 
-var power_ups = ["fireball", "360_shot", "shotgun", "en proceso 3 ", "en proceso 4"]
+var upgrades = ["speed", "damage", "fire_rate", "max_health", "attack_range", "pickup_range"]
+var power_ups = ["fireball", "360_shot", "shotgun", "orbiting_star", "slow_area", "stone_gaze"]
+var shoot_abilities = ["bullet"]
 var fireball_fire_rate := 3.0
 var fireball_fire_timer := 0.0
-var shoot_abilities = ["bullet"]
+var orbiting_stars := []
+var orbiting_stars_count := 0
 
-var shot_360_mode = false
-var shotgun_mode = false
+var shot_360_mode := false
+var shotgun_mode := false
 
 var enemies_inside = []
-var damage_timer := 0.5
-var damage_interval := 0.5
+var invincible := false
+var invincibility_duration := 1
 
 func _ready():
 	apply_upgrade_levels()
+	shoot_abilities.erase("bullet")
+	apply_upgrade("stone_gaze")
 
 func apply_upgrade_levels():
 	speed = speed * (1 + (UpgradeManager.move_speed_level * 0.1))
@@ -43,19 +51,14 @@ func apply_upgrade_levels():
 	pickup_range = pickup_range + (UpgradeManager.pickup_range_level * 15)
 	$PickupRange/CollisionShape2D.shape.radius = pickup_range
 
-func _process(delta):
+func _process(_delta):	
 	if enemies_inside.size() == 0:
-		damage_timer = 0.5
 		return
 
-	damage_timer += delta
-
-	if damage_timer >= damage_interval:
-		damage_timer = 0
-
-		for enemy in enemies_inside:
-			if is_instance_valid(enemy):
-				take_damage(20)
+	for enemy in enemies_inside:
+		if is_instance_valid(enemy) and not enemy.stunned:
+			take_damage(20)
+			break
 
 func _physics_process(delta):
 	var direction = Vector2.ZERO
@@ -100,15 +103,14 @@ func find_closest_enemy():
 	
 	if !is_instance_valid(closest_enemy):
 		return null
-	
-	if global_position.distance_to(closest_enemy.global_position) > attack_range:
-		return null
+
 	return closest_enemy
  
 func shoot():
 	var closest_enemy = find_closest_enemy()
 	
-	if closest_enemy == null:
+	if closest_enemy == null or global_position.distance_to(closest_enemy.global_position) > attack_range:
+		fire_timer = fire_rate
 		return
 	
 	var base_direction = (closest_enemy.global_position - global_position).normalized()
@@ -145,7 +147,7 @@ func spawn_bullet(direction: Vector2, dmg: float):
 
 	bullet.global_position = global_position
 	bullet.direction = direction.normalized()
-	bullet.damage_base = dmg
+	bullet.damage = dmg
 	bullet.distance = attack_range
 
 	get_tree().current_scene.add_child(bullet)
@@ -153,7 +155,8 @@ func spawn_bullet(direction: Vector2, dmg: float):
 func shoot_fireball():
 	var closest_enemy = find_closest_enemy()
 	
-	if closest_enemy == null:
+	if closest_enemy == null or global_position.distance_to(closest_enemy.global_position) > attack_range:
+		fireball_fire_timer = fireball_fire_rate
 		return
 	
 	var direction = (closest_enemy.global_position - global_position).normalized()
@@ -168,11 +171,22 @@ func shoot_fireball():
 
 func take_damage(amount):
 	health -= amount
+	flash()
+	
 	if health <= 0:
-		
 		get_tree().paused = true
 		var ui = get_tree().get_first_node_in_group("ui2")
 		ui.calc_upgrade_points()
+
+func flash():
+	invincible = true
+	var flashes := 4.0
+	for i in flashes:
+		modulate = Color(1, 1, 1, 0.2)
+		await get_tree().create_timer(invincibility_duration / (flashes * 2)).timeout
+		modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(invincibility_duration / (flashes * 2)).timeout
+	invincible = false
 
 func add_xp(amount):
 	xp += amount
@@ -186,9 +200,8 @@ func add_health(amount):
 
 func level_up():
 	level += 1
-	xp = xp - xp_to_next
 	xp_to_next += 3
-
+	
 	get_tree().paused = true
 	var ui = get_tree().get_first_node_in_group("ui")
 
@@ -204,24 +217,24 @@ func get_random_upgrades(is_powerup: bool):
 	if is_powerup:
 		options = power_ups
 	else:
-		options = ["speed", "damage", "fire_rate", "max_health", "attack_range", "pickup_range"]
+		options = upgrades
 
 	options.shuffle()
-
 	return options.slice(0, 3)
-
 
 func apply_upgrade(type):
 	match type:
 		"speed":
 			speed += 50
-
+		
 		"damage":
 			damage += 10
-
+		
 		"fire_rate":
 			fire_rate = max(min_fire_rate, fire_rate - 0.1)
-
+			if fire_rate == min_fire_rate:
+				upgrades.erase("fire_rate")
+		
 		"max_health":
 			max_health += 20
 			health += 20
@@ -231,6 +244,7 @@ func apply_upgrade(type):
 		
 		"pickup_range":
 			pickup_range += 15
+			$PickupRange/CollisionShape2D.shape.radius = pickup_range
 		
 		"fireball":
 			shoot_abilities.append("fireball")
@@ -248,6 +262,42 @@ func apply_upgrade(type):
 			power_ups.erase("360_shot")
 			fire_rate += 0.2
 			attack_range -= 100
+		
+		"orbiting_star":
+			orbiting_stars_count = 1
+			spawn_orbiting_stars()
+			power_ups.erase("orbiting_star")
+			upgrades.append("star")
+		
+		"star":
+			orbiting_stars_count += 1
+			spawn_orbiting_stars()
+			if orbiting_stars_count >= 5:
+				upgrades.erase("star")
+		"slow_area":
+			var field = slow_area_scene.instantiate()
+			add_child(field)
+			power_ups.erase("slow_area")
+		"stone_gaze":
+			var stone_gaze = stone_gaze_scene.instantiate()
+			add_child(stone_gaze)
+			stone_gaze.init()
+			power_ups.erase("stone_gaze")
+
+func spawn_orbiting_stars():
+	for star in orbiting_stars:
+		if is_instance_valid(star):
+			star.queue_free()
+	orbiting_stars.clear()
+	
+	var angle_step = TAU / orbiting_stars_count
+	for i in orbiting_stars_count:
+		var star = orbiting_star_scene.instantiate()
+		star.angle = angle_step * i
+		
+		get_tree().current_scene.add_child(star)
+		star.init()
+		orbiting_stars.append(star)
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
@@ -256,7 +306,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		enemies_inside.erase(body)
-
 
 func _on_pickup_range_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if (area.is_in_group("pickup")):

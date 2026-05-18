@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://brdjcvjcc6mo6"]
+
+[ext_resource type="Script" uid="uid://bn15u882spnsl" path="res://scripts/stone_gaze.gd" id="1_4tsqh"]
+
+[node name="StoneGaze" type="Node2D" unique_id=1317005219]
+script = ExtResource("1_4tsqh")

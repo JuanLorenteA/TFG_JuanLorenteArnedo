@@ -3,9 +3,6 @@ extends Node2D
 var radius := 40
 var color := Color.ORANGE
 
-func _draw():
-	draw_circle(Vector2.ZERO, radius, color)
-
 func _ready():
 	queue_redraw()
 
@@ -15,3 +12,6 @@ func _ready():
 func _process(delta):
 	radius += 200 * delta
 	queue_redraw()
+
+func _draw():
+	draw_circle(Vector2.ZERO, radius, color)

@@ -44,18 +44,23 @@ theme_override_constants/separation = 30
 [node name="Button1" type="Button" parent="LevelUpUI/VBoxContainer/HBoxContainer" unique_id=1554013483]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 30
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
 
 [node name="Button2" type="Button" parent="LevelUpUI/VBoxContainer/HBoxContainer" unique_id=716002790]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
 
 [node name="Button3" type="Button" parent="LevelUpUI/VBoxContainer/HBoxContainer" unique_id=543657817]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
 
 [connection signal="pressed" from="LevelUpUI/VBoxContainer/HBoxContainer/Button1" to="LevelUpUI" method="_on_button_1_pressed"]
 [connection signal="pressed" from="LevelUpUI/VBoxContainer/HBoxContainer/Button2" to="LevelUpUI" method="_on_button_2_pressed"]

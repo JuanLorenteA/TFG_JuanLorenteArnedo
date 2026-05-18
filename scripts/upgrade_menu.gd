@@ -3,7 +3,6 @@ extends Control
 const MAX_LEVEL := 5
 
 @onready var points_label = $PuntosMejora
-
 @onready var buttons = {
 	"damage_level": $"HBoxContainer/VBoxContainer/Daño",
 	"health_level": $HBoxContainer/VBoxContainer2/Vida,
@@ -15,7 +14,6 @@ const MAX_LEVEL := 5
 
 func _process(_delta):
 	update_ui()
-
 
 func update_ui():
 	points_label.text = "Puntos: " + str(UpgradeManager.upgrade_points)
@@ -37,6 +35,18 @@ func update_button(stat, label):
 
 	if level >= MAX_LEVEL:
 		button.text += " (MAX)"
+
+func try_upgrade(stat):
+	if UpgradeManager.upgrade_points <= 0:
+		return
+
+	var level = UpgradeManager.get_level(stat)
+
+	if level >= MAX_LEVEL:
+		return
+
+	if UpgradeManager.spend_point():
+		UpgradeManager.set_level(stat, level + 1)
 
 func _on_daño_pressed() -> void:
 	try_upgrade("damage_level")
@@ -63,15 +73,3 @@ func _on_rango_recoleccion_pressed() -> void:
 
 func _on_volver_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/screens/main_menu.tscn")
-
-func try_upgrade(stat):
-	if UpgradeManager.upgrade_points <= 0:
-		return
-
-	var level = UpgradeManager.get_level(stat)
-
-	if level >= MAX_LEVEL:
-		return
-
-	if UpgradeManager.spend_point():
-		UpgradeManager.set_level(stat, level + 1)
