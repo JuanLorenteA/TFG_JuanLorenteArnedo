@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var stone_gaze_scene: PackedScene
 
 var speed := 250.0
+var max_speed := 500.0
 var health := 100.0
 var max_health := 100.0
 var attack_range := 350.0
@@ -20,6 +21,7 @@ var timer := 0
 var xp := 0
 var level := 1
 var xp_to_next := 5
+var xp_increment := 2
 
 var upgrades = ["speed", "damage", "fire_rate", "max_health", "attack_range", "pickup_range"]
 var power_ups = ["fireball", "360_shot", "shotgun", "orbiting_star", "slow_area", "stone_gaze"]
@@ -38,8 +40,6 @@ var invincibility_duration := 1
 
 func _ready():
 	apply_upgrade_levels()
-	shoot_abilities.erase("bullet")
-	apply_upgrade("stone_gaze")
 
 func apply_upgrade_levels():
 	speed = speed * (1 + (UpgradeManager.move_speed_level * 0.1))
@@ -56,8 +56,8 @@ func _process(_delta):
 		return
 
 	for enemy in enemies_inside:
-		if is_instance_valid(enemy) and not enemy.stunned:
-			take_damage(20)
+		if is_instance_valid(enemy) and not enemy.stunned and !invincible:
+			take_damage(max(20, enemy.max_health))
 			break
 
 func _physics_process(delta):
@@ -123,7 +123,6 @@ func shoot():
 		for i in range(bullets_count):
 			var angle = angle_step * i
 			var dir = Vector2.RIGHT.rotated(base_angle + angle)
-
 			spawn_bullet(dir, damage * 0.9)
 
 		return
@@ -135,7 +134,6 @@ func shoot():
 		for i in pellets:
 			var angle_offset = randf_range(-spread, spread)
 			var dir = base_direction.rotated(angle_offset)
-
 			spawn_bullet(dir, damage * 0.75)
 
 		return
@@ -172,7 +170,6 @@ func shoot_fireball():
 func take_damage(amount):
 	health -= amount
 	flash()
-	
 	if health <= 0:
 		get_tree().paused = true
 		var ui = get_tree().get_first_node_in_group("ui2")
@@ -200,7 +197,8 @@ func add_health(amount):
 
 func level_up():
 	level += 1
-	xp_to_next += 3
+	xp_to_next += xp_increment
+	xp_increment += 1
 	
 	get_tree().paused = true
 	var ui = get_tree().get_first_node_in_group("ui")
@@ -226,6 +224,8 @@ func apply_upgrade(type):
 	match type:
 		"speed":
 			speed += 50
+			if speed >= max_speed:
+				upgrades.erase("speed")
 		
 		"damage":
 			damage += 10

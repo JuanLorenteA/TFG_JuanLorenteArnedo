@@ -6,15 +6,17 @@ extends CharacterBody2D
 
 var player = null
 var health := 50
+var max_health := 50
 var xp_value := 1
 var dead := false
 var slowed := false
-var slow_factor := 0.6
+var slow_factor := 0.65
 var stunned := false
 var stun_timer := 0.0
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
+	max_health = health
 
 func _physics_process(delta):
 	if player == null or stunned or dead:

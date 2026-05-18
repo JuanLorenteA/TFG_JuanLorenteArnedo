@@ -49,3 +49,14 @@ offset_bottom = 104.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+
+[node name="Salir" type="Button" parent="HUD" unique_id=2109739708]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 64.0
+offset_right = 1136.0
+offset_bottom = 104.0
+text = "SALIR
+"
+
+[connection signal="pressed" from="HUD/Salir" to="HUD" method="_on_salir_pressed"]

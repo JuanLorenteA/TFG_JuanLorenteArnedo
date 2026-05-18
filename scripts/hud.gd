@@ -14,3 +14,10 @@ func _process(_delta):
 	$HealthLabel.text = "HP: " + str(int(player.health)) + "/" + str(int(player.max_health))
 	$LevelLabel.text = "Nivel: " + str(player.level)
 	$Time.text = "%02d:%02d" % [player.timer / 60, player.timer % 60]
+
+
+func _on_salir_pressed() -> void:
+		if player == null:
+			return
+		
+		player.take_damage(player.max_health)
